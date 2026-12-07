@@ -5,12 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Doces Finos G</title>
     <link rel="stylesheet" href="./contatos.css">
+    <!-- estilo do carrinho de compras (botão, gaveta e tela de carregamento) -->
+    <link rel="stylesheet" href="./carrinho.css">
 
     <link rel="icon" type="image/png" href="./img/logo_recortado_transparente.png">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
-<body>
+<!-- data-abrir-carrinho="sim" faz o carrinho abrir sozinho nessa pagina quando tem produto -->
+<body data-abrir-carrinho="sim">
     <div class="topo-fixo">
     <header>
         <div class="logo-header">
@@ -39,37 +42,67 @@
         </div>
 
         <h1>FAÇA SUA ENCOMENDA!!</h1>
-        <p>Doces artesanais feitos com carinho para tornar o teu momento ainda<br> mais doce. Escolha o serviço desejado!</p>
+        <p>Doces artesanais feitos com carinho para tornar o teu momento ainda<br> mais doce. Monte seu pedido em 3 passos:</p>
 
-        <h2>Fazer Orçamento:</h2>
-        <form id="formulario">
-            <label for="nome"> Nome completo:</label>
-            <input type="text" id="nome" placeholder="Digite seu nome" required>
+        <!-- 3 passos explicando como fazer o pedido -->
+        <ol class="passos">
+            <li class="passo">
+                <i class="fa-solid fa-cake-candles"></i>
+                <h3>1. Escolha</h3>
+                <p>Veja nosso catálogo de bolos e docinhos.</p>
+            </li>
+            <li class="passo">
+                <i class="fa-solid fa-cart-plus"></i>
+                <h3>2. Adicione</h3>
+                <p>Clique no produto para colocar no carrinho.</p>
+            </li>
+            <li class="passo">
+                <i class="fa-brands fa-whatsapp"></i>
+                <h3>3. Finalize</h3>
+                <p>Envie o pedido com o total direto no nosso WhatsApp.</p>
+            </li>
+        </ol>
 
-            <label for="data">Data do evento ou entrega:</label>
-            <input type="date" id="data" name="data" placeholder="15/04/2026" required >
+        <!-- botões para os catalogos e para abrir o carrinho (a classe "abrir-carrinho" abre a gaveta) -->
+        <div class="botoes-encomenda">
+            <a href="./prod.html"><i class="fa-solid fa-cake-candles"></i> Ver bolos</a>
+            <a href="./docinhos.html"><i class="fa-solid fa-cookie-bite"></i> Ver docinhos</a>
+            <a href="#" class="abrir-carrinho destaque"><i class="fa-solid fa-cart-shopping"></i> Abrir meu carrinho</a>
+        </div>
 
-            <!-- telefone -->
+        <!-- PEDIDO PERSONALIZADO: outro tamanho, bolo decorado, festas...
+             o id="personalizado" é usado pelo link dos avisos dos catalogos (contatos.html#personalizado)
+             o envio pro whatsapp fica no contatos.js -->
+        <section class="personalizado" id="personalizado">
+            <h2>Pedido personalizado</h2>
+            <p>Bolo em outro tamanho, bolo decorado, doces para festas e casamentos ou lembrancinhas?<br>
+            Preencha abaixo e envie direto pro nosso WhatsApp!</p>
 
-            <label for="telefone">WhatsApp para contato:</label>
-            <input type="tel" placeholder="(11) 00000-0000" required id="telefone">
+            <form id="formulario">
+                <label for="nome">Nome completo:</label>
+                <input type="text" id="nome" placeholder="Digite seu nome" required>
 
-            <label for="Evento">O que deseja encomendar hoje?</label>
-            <select id="Evento" required>
-                <option value="">Selecione uma opção</option>
-                <option value="Aniversário">Doces finos para festas e casamentos</option>
-                <option value="Evento corporativo">Bolo decorado sob encomenda</option>
-                <option value="Show/Video Clip">Caixas de brigadeiros / Lembrancinhas</option>
-                <option value="Duvidas">Pedido personalizado</option>
-            </select>
+                <label for="data">Data do evento ou entrega:</label>
+                <input type="date" id="data" name="data" required>
 
-            <!-- observações -->
+                <!-- tipo de pedido -->
+                <label for="Evento">O que você deseja?</label>
+                <select id="Evento" required>
+                    <option value="">Selecione uma opção</option>
+                    <option value="Bolo em outro tamanho">Bolo em outro tamanho (2kg, 3kg...)</option>
+                    <option value="Bolo decorado sob encomenda">Bolo decorado sob encomenda</option>
+                    <option value="Doces finos para festas e casamentos">Doces finos para festas e casamentos</option>
+                    <option value="Caixas de brigadeiros / Lembrancinhas">Caixas de brigadeiros / Lembrancinhas</option>
+                    <option value="Outro pedido">Outro pedido</option>
+                </select>
 
-            <label for="mensagem">Detalhes do seu pedido:</label>
-            <textarea id="mensagem" placeholder="Informe a quantidade aproximada de doces, os sabores favoritos ou o tema da sua festa/evento..."></textarea>
+                <!-- detalhes -->
+                <label for="mensagem">Detalhes do seu pedido:</label>
+                <textarea id="mensagem" placeholder="Ex.: bolo de 3kg de leite ninho com morango, tema da festa, quantidade de convidados..." required></textarea>
 
-            <button type="submit"> Enviar solicitação</button>
-        </form>
+                <button type="submit"><i class="fa-brands fa-whatsapp"></i> Enviar pelo WhatsApp</button>
+            </form>
+        </section>
 
     </main>
 
@@ -106,6 +139,8 @@
             <h2>© 2026 DOCES FINOS G. TODOS OS DIREITOS RESERVADOS</h2>
     </footer>
 
+    <!-- carrinho de compras: tem que vir antes do script da pagina -->
+    <script src="./carrinho.js"></script>
     <script src="https://unpkg.com/scrollreveal"></script>   <!-- biblioteca interna -->
     <script src="./contatos.js"></script>
 </body>

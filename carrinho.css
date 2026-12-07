@@ -1,0 +1,812 @@
+/* CARRINHO DE COMPRAS - DOCES FINOS G */
+/* esse css é usado em todas as paginas junto com o carrinho.js */
+
+/* cores do site usadas aqui:
+   #77554c - marrom do header
+   #4b2928 - marrom escuro
+   #a65d2f - laranja/caramelo dos botões
+   #f1dcc3 - bege do fundo
+   #e5a5f7 - rosa
+   #25d366 - verde do whatsapp */
+
+
+/* BOTÃO REDONDO DO CARRINHO (fica fixo no canto da tela) */
+
+.carrinho-flutuante {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1500;
+    width: 64px;
+    height: 64px;
+    border: 3px solid #f1dcc3;
+    border-radius: 50%;
+    background-color: #a65d2f;
+    color: #ffffff;
+    font-size: 26px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+/* efeito quando o cursor passa em cima */
+.carrinho-flutuante:hover {
+    background-color: #4b2928;
+    transform: scale(1.06);
+}
+
+/* "pulinho" do botão quando adiciona um produto (a classe é colocada pelo carrinho.js) */
+.carrinho-flutuante.pulando {
+    animation: carrinho-pulo 0.45s ease;
+}
+
+@keyframes carrinho-pulo {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.25); }
+    100% { transform: scale(1); }
+}
+
+/* bolinha rosa com a quantidade de produtos */
+.carrinho-contador {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 6px;
+    border-radius: 13px;
+    background-color: #e5a5f7;
+    color: #4b2928;
+    font-family: "Nunito", sans-serif;
+    font-size: 14px;
+    font-weight: 900;
+    line-height: 26px;
+    display: none; /* fica escondida quando o carrinho está vazio */
+}
+
+/* só aparece quando tem produto */
+.carrinho-contador.tem-itens {
+    display: block;
+}
+
+
+/* FUNDO ESCURO QUE APARECE ATRAS DA GAVETA */
+
+.carrinho-fundo {
+    position: fixed;
+    inset: 0; /* ocupa a tela toda */
+    z-index: 2000;
+    background-color: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    pointer-events: none; /* escondido ele não pode ser clicado */
+    transition: opacity 0.3s ease;
+}
+
+
+/* GAVETA LATERAL DO CARRINHO */
+
+/* caixa pai da gaveta, começa escondida para fora da tela (translateX) */
+.carrinho-gaveta {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 2001;
+    width: 420px;
+    max-width: 100%;
+    height: 100%;
+    background-color: #f1dcc3;
+    color: #4b2928;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(105%);
+    transition: transform 0.35s ease;
+    box-shadow: -8px 0 25px rgba(0, 0, 0, 0.35);
+    font-family: "Nunito", sans-serif;
+    overflow-y: auto; /* a gaveta inteira rola quando tem muitos produtos (melhor no celular) */
+}
+
+/* quando o carrinho abre, o body ganha a classe "carrinho-aberto" (carrinho.js) */
+
+/* trava a rolagem da pagina atras da gaveta */
+body.carrinho-aberto {
+    overflow: hidden;
+}
+
+/* mostra o fundo escuro */
+body.carrinho-aberto .carrinho-fundo {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* traz a gaveta para dentro da tela */
+body.carrinho-aberto .carrinho-gaveta {
+    transform: translateX(0);
+}
+
+/* topo da gaveta com o titulo e o X (fica grudado em cima quando rola) */
+.carrinho-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 22px;
+    background-color: #77554c;
+    color: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+.carrinho-topo h2 {
+    font-size: 24px;
+}
+
+/* botão X de fechar */
+.carrinho-fechar {
+    border: none;
+    background: none;
+    color: #ffffff;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.carrinho-fechar:hover {
+    color: #e5a5f7;
+}
+
+
+/* MENSAGEM DE CARRINHO VAZIO */
+
+.carrinho-vazio {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 30px;
+    text-align: center;
+}
+
+/* icone do docinho */
+.carrinho-vazio i {
+    font-size: 56px;
+    color: #a65d2f;
+}
+
+/* botões "ver bolos" e "ver docinhos" */
+.carrinho-vazio-links {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.carrinho-vazio-links a {
+    padding: 10px 18px;
+    border-radius: 10px;
+    background-color: #a65d2f;
+    color: #ffffff;
+    font-weight: 800;
+}
+
+.carrinho-vazio-links a:hover {
+    background-color: #4b2928;
+}
+
+
+/* LISTA DE PRODUTOS DENTRO DA GAVETA */
+
+/* caixa pai da lista */
+.carrinho-lista {
+    flex: 1 0 auto; /* ocupa o espaço que sobrar e empurra o total para baixo */
+    list-style: none;
+    padding: 14px 18px;
+}
+
+/* cada produto (caixinha branca) */
+.carrinho-item {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(75, 41, 40, 0.15);
+}
+
+/* nome do produto */
+.carrinho-item-info h4 {
+    font-size: 16px;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+/* etiqueta rosa com a opção (1,5kg, unidade ou cento) */
+.carrinho-item-opcao {
+    display: inline-block;
+    margin: 4px 6px 0 0;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background-color: #e5a5f7;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* preço de cada um */
+.carrinho-item-unit {
+    font-size: 13px;
+    color: #77554c;
+}
+
+/* linha de baixo: quantidade, valor e lixeira */
+.carrinho-item-acoes {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.carrinho-item-acoes strong {
+    font-size: 17px;
+}
+
+/* caixa da quantidade com - e + */
+.carrinho-qtd {
+    display: flex;
+    align-items: center;
+    border: 2px solid #77554c;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.carrinho-qtd button {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background-color: #77554c;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.carrinho-qtd button:hover {
+    background-color: #4b2928;
+}
+
+/* numero da quantidade */
+.carrinho-qtd input {
+    width: 48px;
+    height: 32px;
+    border: none;
+    text-align: center;
+    font-family: "Nunito", sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    color: #4b2928;
+    -moz-appearance: textfield; /* tira as setinhas do input no firefox */
+}
+
+/* tira as setinhas do input no chrome */
+.carrinho-qtd input::-webkit-outer-spin-button,
+.carrinho-qtd input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* botão da lixeira */
+.carrinho-remover {
+    border: none;
+    background: none;
+    color: #a65d2f;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.carrinho-remover:hover {
+    color: #c0392b;
+}
+
+
+/* PARTE DE FINALIZAR (total + formulario) */
+
+/* caixa pai, fundo branco embaixo da gaveta */
+.carrinho-finalizar {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px 20px 20px;
+    background-color: #ffffff;
+    border-top: 3px solid #77554c;
+}
+
+/* linha do total */
+.carrinho-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.carrinho-total strong {
+    font-size: 24px;
+    color: #a65d2f;
+}
+
+/* titulos dos campos */
+.carrinho-finalizar label {
+    font-size: 14px;
+    font-weight: 800;
+}
+
+/* campos de nome, data e observações */
+.carrinho-finalizar input,
+.carrinho-finalizar textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 2px solid #d9c2a8;
+    border-radius: 8px;
+    font-family: "Nunito", sans-serif;
+    font-size: 15px;
+    color: #4b2928;
+    resize: none;
+}
+
+/* borda laranja no campo que está selecionado */
+.carrinho-finalizar input:focus,
+.carrinho-finalizar textarea:focus {
+    outline: none;
+    border-color: #a65d2f;
+}
+
+/* mensagem de erro (ex: "Digite seu nome para finalizar.") */
+.carrinho-erro {
+    min-height: 18px;
+    color: #c0392b;
+    font-size: 14px;
+}
+
+/* botão verde de finalizar no whatsapp */
+.carrinho-btn-whats {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background-color: #25d366;
+    color: #ffffff;
+    font-family: "Nunito", sans-serif;
+    font-size: 17px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.carrinho-btn-whats i {
+    font-size: 22px;
+}
+
+.carrinho-btn-whats:hover {
+    background-color: #1da851;
+}
+
+/* link "esvaziar carrinho" */
+.carrinho-btn-limpar {
+    padding: 6px;
+    border: none;
+    background: none;
+    color: #77554c;
+    font-family: "Nunito", sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+
+/* AVISO "ADICIONADO AO CARRINHO" (aparece embaixo da tela) */
+
+/* começa escondido para baixo, fora da tela */
+.carrinho-aviso {
+    position: fixed;
+    left: 50%;
+    bottom: 30px;
+    z-index: 1600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: calc(100% - 140px);
+    padding: 12px 18px;
+    border-radius: 12px;
+    background-color: #4b2928;
+    color: #ffffff;
+    font-family: "Nunito", sans-serif;
+    font-weight: 800;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    transform: translate(-50%, 150%);
+    opacity: 0;
+    transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+/* sobe para dentro da tela (a classe é colocada pelo carrinho.js) */
+.carrinho-aviso.visivel {
+    transform: translate(-50%, 0);
+    opacity: 1;
+}
+
+/* icone de certo verde */
+.carrinho-aviso i {
+    color: #25d366;
+}
+
+/* botão "ver carrinho" */
+.carrinho-aviso button {
+    padding: 4px 10px;
+    border: none;
+    border-radius: 8px;
+    background-color: #e5a5f7;
+    color: #4b2928;
+    font-family: "Nunito", sans-serif;
+    font-weight: 900;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+
+/* CELULAR (até 768px) */
+@media (max-width: 768px) {
+
+    /* botão do carrinho um pouco menor */
+    .carrinho-flutuante {
+        right: 16px;
+        bottom: 16px;
+        width: 56px;
+        height: 56px;
+        font-size: 22px;
+    }
+
+    /* aviso fica acima do botão do carrinho */
+    .carrinho-aviso {
+        bottom: 86px;
+        max-width: calc(100% - 32px);
+        font-size: 14px;
+    }
+}
+
+
+/* PROTEÇÃO DO CARRINHO */
+/* algumas paginas (ex: contatos.css) mudam todos os p, label, button e h2 do site,
+   essas regras impedem que isso bagunce o visual do carrinho */
+
+.carrinho-gaveta p,
+.carrinho-gaveta span,
+.carrinho-gaveta label,
+.carrinho-aviso {
+    font-family: "Nunito", sans-serif;
+    line-height: 1.4;
+}
+
+.carrinho-gaveta p {
+    margin: 0;
+    color: #4b2928;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.carrinho-gaveta label {
+    margin: 4px 0 0;
+    color: #4b2928;
+    text-align: left;
+    font-size: 14px;
+}
+
+.carrinho-gaveta input,
+.carrinho-gaveta textarea {
+    margin: 0;
+    min-height: 0;
+}
+
+.carrinho-gaveta .carrinho-qtd input {
+    width: 48px;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+}
+
+.carrinho-gaveta button,
+.carrinho-aviso button {
+    margin: 0;
+    line-height: 1.2;
+}
+
+.carrinho-gaveta h2 {
+    font-family: "Caprasimo", serif;
+    color: #ffffff;
+    margin: 0;
+}
+
+.carrinho-gaveta .carrinho-erro {
+    color: #c0392b;
+    font-size: 14px;
+    text-align: left;
+}
+
+
+/* COMPRA NOS CARDS (prod.html e docinhos.html) */
+
+/* caixa pai da compra, fica embaixo da descrição do produto */
+.compra {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 360px;
+    cursor: default;
+}
+
+/* SELETOR UNIDADE | CENTO (só nos docinhos) */
+
+/* caixa marrom que segura os dois botões */
+.opcoes {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* um botão do lado do outro */
+    gap: 4px;
+    padding: 4px;
+    border-radius: 14px;
+    background-color: #4b2928;
+}
+
+/* cada botão (unidade ou cento) */
+.opcao {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 8px 6px;
+    border: none;
+    border-radius: 10px;
+    background-color: transparent;
+    color: #f1dcc3;
+    font-family: "Nunito", sans-serif;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* texto "UNIDADE" / "CENTO" */
+.opcao span {
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* preço dentro do botão */
+/* tira o estilo de "etiqueta de preço" que o prod.css coloca em todo strong do card */
+.card .opcao strong {
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font-family: "Nunito", sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.opcao:hover {
+    background-color: rgba(241, 220, 195, 0.15);
+}
+
+/* botão que está escolhido fica bege (a classe "ativa" é trocada pelo carrinho.js) */
+.opcao.ativa {
+    background-color: #f1dcc3;
+    color: #4b2928;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* LINHA COM A QUANTIDADE E O BOTÃO ADICIONAR */
+
+/* quando o card fica estreito, o botão adicionar desce para a linha de baixo (flex-wrap) */
+.compra-linha {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* caixa da quantidade com - e + */
+.qtd-card {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    flex-grow: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #f1dcc3;
+}
+
+.qtd-card button {
+    width: 36px;
+    height: 44px;
+    border: none;
+    background-color: transparent;
+    color: #4b2928;
+    font-size: 22px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.qtd-card button:hover {
+    background-color: #e3c7a6;
+}
+
+/* numero da quantidade */
+.qtd-card input {
+    width: 46px;
+    height: 44px;
+    border: none;
+    background: #ffffff;
+    color: #4b2928;
+    text-align: center;
+    font-family: "Nunito", sans-serif;
+    font-size: 17px;
+    font-weight: 900;
+    -moz-appearance: textfield; /* tira as setinhas do input no firefox */
+}
+
+/* tira as setinhas do input no chrome */
+.qtd-card input::-webkit-outer-spin-button,
+.qtd-card input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.qtd-card input:focus {
+    outline: 2px solid #a65d2f;
+}
+
+/* botão "Adicionar • R$ 00,00" */
+.btn-adicionar {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 170px;
+    min-height: 44px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 10px;
+    background-color: #a65d2f;
+    color: #ffffff;
+    font-family: "Nunito", sans-serif;
+    font-size: 15px;
+    font-weight: 900;
+    white-space: nowrap; /* o texto não quebra em duas linhas */
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-adicionar:hover {
+    background-color: #4b2928;
+}
+
+/* efeito de apertar o botão */
+.btn-adicionar:active {
+    transform: scale(0.96);
+}
+
+/* nos bolos o preço fica centralizado em cima da quantidade */
+.compra-bolo {
+    align-items: center;
+}
+
+.compra-bolo .compra-linha {
+    width: 100%;
+}
+
+
+/* AVISO NO TOPO DOS CATALOGOS ("tamanho fixo de 1,5kg...") */
+
+/* caixa branca com a borda laranja do lado */
+.aviso-tamanho {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 900px;
+    margin: 0 20px 10px;
+    padding: 14px 20px;
+    border-left: 6px solid #a65d2f;
+    border-radius: 12px;
+    background-color: #ffffff;
+    color: #4b2928;
+    text-align: left;
+    box-shadow: 0 4px 12px rgba(75, 41, 40, 0.15);
+}
+
+/* icone de informação */
+.aviso-tamanho i {
+    font-size: 28px;
+    color: #a65d2f;
+}
+
+.aviso-tamanho p {
+    font-family: "Nunito", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+/* link "faça um pedido personalizado" */
+.aviso-tamanho a {
+    color: #a65d2f;
+    font-weight: 900;
+    text-decoration: underline;
+}
+
+.aviso-tamanho a:hover {
+    color: #4b2928;
+}
+
+
+/* TELA DE CARREGAMENTO (aparece antes de abrir o whatsapp) */
+
+/* ocupa a tela toda, começa escondida */
+.tela-carregamento {
+    position: fixed;
+    inset: 0;
+    z-index: 3000; /* fica na frente de tudo, até da gaveta */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 20px;
+    background-color: #2b1716;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+/* aparece quando o carrinho.js coloca a classe "visivel" */
+.tela-carregamento.visivel {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* bolinha girando (a parte rosa é a borda de cima) */
+.carregamento-giro {
+    width: 70px;
+    height: 70px;
+    margin-bottom: 26px;
+    border: 5px solid #f1dcc3;
+    border-top-color: #e5a5f7;
+    border-radius: 50%;
+    animation: carregamento-girar 0.9s linear infinite;
+}
+
+/* animação que faz a bolinha girar sem parar */
+@keyframes carregamento-girar {
+    to { transform: rotate(360deg); }
+}
+
+/* titulo "Enviando seu pedido..." */
+.tela-carregamento h2 {
+    margin: 0;
+    color: #e5a5f7;
+    font-family: "Caprasimo", serif;
+    font-size: 26px;
+    font-weight: 400;
+}
+
+/* texto "Aguarde, estamos te redirecionando..." */
+.tela-carregamento p {
+    margin: 0;
+    color: #ffffff;
+    text-align: center;
+    font-family: "Nunito", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+}

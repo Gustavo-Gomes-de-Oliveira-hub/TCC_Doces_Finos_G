@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Doces Finos G</title>
     <link rel="stylesheet" href="./prod.css">
+    <!-- estilo do carrinho de compras (botão, gaveta e tela de carregamento) -->
+    <link rel="stylesheet" href="./carrinho.css">
 
     <link rel="icon" type="image/png" href="./img/logo_recortado_transparente.png">
 
@@ -20,7 +22,7 @@
             <div class="pgs">
             <a href="./index.html">Início</a>
             <a href="./sob.html">Quem somos</a>
-            <a href="./docinhos.html"">Produtos</a>
+            <a href="./prod.html">Produtos</a>
             <a href="./contatos.html">Encomendar</a>
             </div>
         </nav>
@@ -36,14 +38,44 @@
         <section class="produtos">
             <h1> CATALOGO DE DOCINHOS</h1>
 
+            <!-- aviso de venda por unidade ou cento, o link leva para o formulario de pedido personalizado -->
+            <div class="aviso-tamanho">
+                <i class="fa-solid fa-circle-info"></i>
+                <p>Nossos docinhos são vendidos <strong>por unidade ou por cento</strong>. Quer docinhos para casamento, lembrancinhas ou embalagens especiais?
+                <a href="./contatos.html#personalizado">Faça um pedido personalizado</a></p>
+            </div>
+
             <!-- primeira fileira -->
             <div class="container">
                 <article class="card">
                     <img src="./img/produtos/brigadeiro.jpg" alt="BRIGADEIRO TRADICIONAL">
                     <h3>BRIGADEIRO TRADICIONAL</h3>
                     <p>Um clássico e irresistível, feito com chocolate e finalizado com granulado, trazendo o sabor que nunca sai de moda.</p>
-                    <strong>R$1,65 (unidade)</strong>
-                    <strong>R$ 155,00 (cento)</strong>
+                    <!-- compra do docinho
+                         data-nome = nome que aparece no carrinho e no whatsapp
+                         cada botão .opcao tem o seu data-opcao e data-preco (use ponto, ex: 1.65) -->
+                    <div class="compra" data-nome="Brigadeiro Tradicional">
+                        <!-- escolher unidade ou cento (o que tem a classe "ativa" é o escolhido) -->
+                        <div class="opcoes">
+                            <button type="button" class="opcao ativa" data-opcao="unidade" data-preco="1.65">
+                                <span>Unidade</span>
+                                <strong>R$ 1,65</strong>
+                            </button>
+                            <button type="button" class="opcao" data-opcao="cento" data-preco="155.00">
+                                <span>Cento</span>
+                                <strong>R$ 155,00</strong>
+                            </button>
+                        </div>
+                        <!-- quantidade e botão adicionar (o texto do botão é preenchido pelo carrinho.js) -->
+                        <div class="compra-linha">
+                            <div class="qtd-card">
+                                <button type="button" data-q="menos" aria-label="Diminuir">−</button>
+                                <input type="number" min="1" value="1" aria-label="Quantidade">
+                                <button type="button" data-q="mais" aria-label="Aumentar">+</button>
+                            </div>
+                            <button type="button" class="btn-adicionar"><i class="fa-solid fa-cart-plus"></i> <span class="btn-adicionar-texto">Adicionar</span></button>
+                        </div>
+                    </div>
                 </article>
 
 
@@ -51,16 +83,62 @@
                     <img src="./img/produtos/uva.jpg" alt="SURPRESINHA DE UVA">
                     <h3>SURPRESINHA DE UVA</h3>
                     <p>Deliciosa combinação de um creme docinho e macio envolvendo uma uva fresca, proporcionando uma explosão de sabor.</p>
-                    <strong>R$1,80 (unidade)</strong>
-                    <strong>R$ 170,00 (cento)</strong>
+                    <!-- compra do docinho
+                         data-nome = nome que aparece no carrinho e no whatsapp
+                         cada botão .opcao tem o seu data-opcao e data-preco (use ponto, ex: 1.65) -->
+                    <div class="compra" data-nome="Surpresinha de Uva">
+                        <!-- escolher unidade ou cento (o que tem a classe "ativa" é o escolhido) -->
+                        <div class="opcoes">
+                            <button type="button" class="opcao ativa" data-opcao="unidade" data-preco="1.80">
+                                <span>Unidade</span>
+                                <strong>R$ 1,80</strong>
+                            </button>
+                            <button type="button" class="opcao" data-opcao="cento" data-preco="170.00">
+                                <span>Cento</span>
+                                <strong>R$ 170,00</strong>
+                            </button>
+                        </div>
+                        <!-- quantidade e botão adicionar (o texto do botão é preenchido pelo carrinho.js) -->
+                        <div class="compra-linha">
+                            <div class="qtd-card">
+                                <button type="button" data-q="menos" aria-label="Diminuir">−</button>
+                                <input type="number" min="1" value="1" aria-label="Quantidade">
+                                <button type="button" data-q="mais" aria-label="Aumentar">+</button>
+                            </div>
+                            <button type="button" class="btn-adicionar"><i class="fa-solid fa-cart-plus"></i> <span class="btn-adicionar-texto">Adicionar</span></button>
+                        </div>
+                    </div>
                 </article>
 
                 <article class="card">
                     <img src="./img/produtos/beijinho.webp" alt="BEIJINHO">
                     <h3>BEIJINHO</h3>
                     <p>Docinho delicado e cremoso, preparado com coco e finalizado com coco ralado, perfeito para os amantes desse sabor.</p>
-                    <strong>R$ 1,65 (unidade)</strong>
-                    <strong>R$ 155,00 (cento)</strong>
+                    <!-- compra do docinho
+                         data-nome = nome que aparece no carrinho e no whatsapp
+                         cada botão .opcao tem o seu data-opcao e data-preco (use ponto, ex: 1.65) -->
+                    <div class="compra" data-nome="Beijinho">
+                        <!-- escolher unidade ou cento (o que tem a classe "ativa" é o escolhido) -->
+                        <div class="opcoes">
+                            <button type="button" class="opcao ativa" data-opcao="unidade" data-preco="1.65">
+                                <span>Unidade</span>
+                                <strong>R$ 1,65</strong>
+                            </button>
+                            <button type="button" class="opcao" data-opcao="cento" data-preco="155.00">
+                                <span>Cento</span>
+                                <strong>R$ 155,00</strong>
+                            </button>
+                        </div>
+                        <!-- quantidade e botão adicionar (o texto do botão é preenchido pelo carrinho.js) -->
+                        <div class="compra-linha">
+                            <div class="qtd-card">
+                                <button type="button" data-q="menos" aria-label="Diminuir">−</button>
+                                <input type="number" min="1" value="1" aria-label="Quantidade">
+                                <button type="button" data-q="mais" aria-label="Aumentar">+</button>
+                            </div>
+                            <button type="button" class="btn-adicionar"><i class="fa-solid fa-cart-plus"></i> <span class="btn-adicionar-texto">Adicionar</span></button>
+                        </div>
+                    </div>
                 </article>
             </div>
 
@@ -70,8 +148,31 @@
                     <img src="./img/produtos/churros 1.jpeg" alt="CHURROS">
                     <h3>CHURROS</h3>
                     <p>Inspirado no tradicional churros, combina uma massa cremosa com doce de leite e um toque especial de canela.</p>
-                    <strong>R$ 1,65 (unidade)</strong>
-                    <strong>R$ 155,00 (cento)</strong>
+                    <!-- compra do docinho
+                         data-nome = nome que aparece no carrinho e no whatsapp
+                         cada botão .opcao tem o seu data-opcao e data-preco (use ponto, ex: 1.65) -->
+                    <div class="compra" data-nome="Churros">
+                        <!-- escolher unidade ou cento (o que tem a classe "ativa" é o escolhido) -->
+                        <div class="opcoes">
+                            <button type="button" class="opcao ativa" data-opcao="unidade" data-preco="1.65">
+                                <span>Unidade</span>
+                                <strong>R$ 1,65</strong>
+                            </button>
+                            <button type="button" class="opcao" data-opcao="cento" data-preco="155.00">
+                                <span>Cento</span>
+                                <strong>R$ 155,00</strong>
+                            </button>
+                        </div>
+                        <!-- quantidade e botão adicionar (o texto do botão é preenchido pelo carrinho.js) -->
+                        <div class="compra-linha">
+                            <div class="qtd-card">
+                                <button type="button" data-q="menos" aria-label="Diminuir">−</button>
+                                <input type="number" min="1" value="1" aria-label="Quantidade">
+                                <button type="button" data-q="mais" aria-label="Aumentar">+</button>
+                            </div>
+                            <button type="button" class="btn-adicionar"><i class="fa-solid fa-cart-plus"></i> <span class="btn-adicionar-texto">Adicionar</span></button>
+                        </div>
+                    </div>
                 </article>
 
 
@@ -79,16 +180,62 @@
                     <img src="./img/produtos/doce de leite.jpeg" alt="LEITE NINHO">
                     <h3>LEITE NINHO</h3>
                     <p>Docinho macio e delicado, com o sabor suave e inconfundível do Leite Ninho.</p>
-                    <strong>R$ 1,70 (unidade)</strong>
-                    <strong>R$ 160,00 (cento)</strong>
+                    <!-- compra do docinho
+                         data-nome = nome que aparece no carrinho e no whatsapp
+                         cada botão .opcao tem o seu data-opcao e data-preco (use ponto, ex: 1.65) -->
+                    <div class="compra" data-nome="Leite Ninho">
+                        <!-- escolher unidade ou cento (o que tem a classe "ativa" é o escolhido) -->
+                        <div class="opcoes">
+                            <button type="button" class="opcao ativa" data-opcao="unidade" data-preco="1.70">
+                                <span>Unidade</span>
+                                <strong>R$ 1,70</strong>
+                            </button>
+                            <button type="button" class="opcao" data-opcao="cento" data-preco="160.00">
+                                <span>Cento</span>
+                                <strong>R$ 160,00</strong>
+                            </button>
+                        </div>
+                        <!-- quantidade e botão adicionar (o texto do botão é preenchido pelo carrinho.js) -->
+                        <div class="compra-linha">
+                            <div class="qtd-card">
+                                <button type="button" data-q="menos" aria-label="Diminuir">−</button>
+                                <input type="number" min="1" value="1" aria-label="Quantidade">
+                                <button type="button" data-q="mais" aria-label="Aumentar">+</button>
+                            </div>
+                            <button type="button" class="btn-adicionar"><i class="fa-solid fa-cart-plus"></i> <span class="btn-adicionar-texto">Adicionar</span></button>
+                        </div>
+                    </div>
                 </article>
 
                 <article class="card">
                     <img src="./img/produtos/paçoquinha.jpeg" alt="PAÇOQUINHA">
                     <h3>PAÇOQUINHA</h3>
                     <p>Uma combinação cremosa e saborosa de amendoim, trazendo o gostinho irresistível da tradicional paçoca.</p>
-                    <strong>R$ 1,90 (unidade)</strong>
-                    <strong>R$ 180,00 (cento)</strong>
+                    <!-- compra do docinho
+                         data-nome = nome que aparece no carrinho e no whatsapp
+                         cada botão .opcao tem o seu data-opcao e data-preco (use ponto, ex: 1.65) -->
+                    <div class="compra" data-nome="Paçoquinha">
+                        <!-- escolher unidade ou cento (o que tem a classe "ativa" é o escolhido) -->
+                        <div class="opcoes">
+                            <button type="button" class="opcao ativa" data-opcao="unidade" data-preco="1.90">
+                                <span>Unidade</span>
+                                <strong>R$ 1,90</strong>
+                            </button>
+                            <button type="button" class="opcao" data-opcao="cento" data-preco="180.00">
+                                <span>Cento</span>
+                                <strong>R$ 180,00</strong>
+                            </button>
+                        </div>
+                        <!-- quantidade e botão adicionar (o texto do botão é preenchido pelo carrinho.js) -->
+                        <div class="compra-linha">
+                            <div class="qtd-card">
+                                <button type="button" data-q="menos" aria-label="Diminuir">−</button>
+                                <input type="number" min="1" value="1" aria-label="Quantidade">
+                                <button type="button" data-q="mais" aria-label="Aumentar">+</button>
+                            </div>
+                            <button type="button" class="btn-adicionar"><i class="fa-solid fa-cart-plus"></i> <span class="btn-adicionar-texto">Adicionar</span></button>
+                        </div>
+                    </div>
                 </article>
             </div>
 
@@ -98,8 +245,31 @@
                     <img src="./img/produtos/napolitano.jpeg" alt="NAPOLITANO">
                     <h3>NAPOLITANO</h3>
                     <p>Uma mistura deliciosa de três sabores clássicos: chocolate, morango e baunilha, em um único docinho.</p>
-                    <strong>R$ 2,00 (unidade)</strong>
-                    <strong>R$ 190,00 (cento)</strong>
+                    <!-- compra do docinho
+                         data-nome = nome que aparece no carrinho e no whatsapp
+                         cada botão .opcao tem o seu data-opcao e data-preco (use ponto, ex: 1.65) -->
+                    <div class="compra" data-nome="Napolitano">
+                        <!-- escolher unidade ou cento (o que tem a classe "ativa" é o escolhido) -->
+                        <div class="opcoes">
+                            <button type="button" class="opcao ativa" data-opcao="unidade" data-preco="2.00">
+                                <span>Unidade</span>
+                                <strong>R$ 2,00</strong>
+                            </button>
+                            <button type="button" class="opcao" data-opcao="cento" data-preco="190.00">
+                                <span>Cento</span>
+                                <strong>R$ 190,00</strong>
+                            </button>
+                        </div>
+                        <!-- quantidade e botão adicionar (o texto do botão é preenchido pelo carrinho.js) -->
+                        <div class="compra-linha">
+                            <div class="qtd-card">
+                                <button type="button" data-q="menos" aria-label="Diminuir">−</button>
+                                <input type="number" min="1" value="1" aria-label="Quantidade">
+                                <button type="button" data-q="mais" aria-label="Aumentar">+</button>
+                            </div>
+                            <button type="button" class="btn-adicionar"><i class="fa-solid fa-cart-plus"></i> <span class="btn-adicionar-texto">Adicionar</span></button>
+                        </div>
+                    </div>
                 </article>
 
 
@@ -107,16 +277,62 @@
                     <img src="./img/produtos/ninho e nutella.jpeg" alt="LEITE NINHO COM NUTELLA">
                     <h3>LEITE NINHO COM NUTELLA</h3>
                     <p>A união perfeita do sabor suave do Leite Ninho com a cremosidade e o sabor marcante da Nutella.</p>
-                    <strong>R$ 2,00 (unidade)</strong>
-                    <strong>R$ 190,00 (cento)</strong>
+                    <!-- compra do docinho
+                         data-nome = nome que aparece no carrinho e no whatsapp
+                         cada botão .opcao tem o seu data-opcao e data-preco (use ponto, ex: 1.65) -->
+                    <div class="compra" data-nome="Leite Ninho com Nutella">
+                        <!-- escolher unidade ou cento (o que tem a classe "ativa" é o escolhido) -->
+                        <div class="opcoes">
+                            <button type="button" class="opcao ativa" data-opcao="unidade" data-preco="2.00">
+                                <span>Unidade</span>
+                                <strong>R$ 2,00</strong>
+                            </button>
+                            <button type="button" class="opcao" data-opcao="cento" data-preco="190.00">
+                                <span>Cento</span>
+                                <strong>R$ 190,00</strong>
+                            </button>
+                        </div>
+                        <!-- quantidade e botão adicionar (o texto do botão é preenchido pelo carrinho.js) -->
+                        <div class="compra-linha">
+                            <div class="qtd-card">
+                                <button type="button" data-q="menos" aria-label="Diminuir">−</button>
+                                <input type="number" min="1" value="1" aria-label="Quantidade">
+                                <button type="button" data-q="mais" aria-label="Aumentar">+</button>
+                            </div>
+                            <button type="button" class="btn-adicionar"><i class="fa-solid fa-cart-plus"></i> <span class="btn-adicionar-texto">Adicionar</span></button>
+                        </div>
+                    </div>
                 </article>
 
                 <article class="card">
                     <img src="./img/produtos/ferreiro rocher.jpeg" alt="FERREIRO ROCHER">
                     <h3>FERREIRO ROCHER</h3>
                     <p>Descrição do DOCINHOS bem gostoso com recheio especial e cobertura artesanal.</p>
-                    <strong>R$ 2,00 (unidade)</strong>
-                    <strong>R$ 190,00 (cento)</strong>
+                    <!-- compra do docinho
+                         data-nome = nome que aparece no carrinho e no whatsapp
+                         cada botão .opcao tem o seu data-opcao e data-preco (use ponto, ex: 1.65) -->
+                    <div class="compra" data-nome="Ferreiro Rocher">
+                        <!-- escolher unidade ou cento (o que tem a classe "ativa" é o escolhido) -->
+                        <div class="opcoes">
+                            <button type="button" class="opcao ativa" data-opcao="unidade" data-preco="2.00">
+                                <span>Unidade</span>
+                                <strong>R$ 2,00</strong>
+                            </button>
+                            <button type="button" class="opcao" data-opcao="cento" data-preco="190.00">
+                                <span>Cento</span>
+                                <strong>R$ 190,00</strong>
+                            </button>
+                        </div>
+                        <!-- quantidade e botão adicionar (o texto do botão é preenchido pelo carrinho.js) -->
+                        <div class="compra-linha">
+                            <div class="qtd-card">
+                                <button type="button" data-q="menos" aria-label="Diminuir">−</button>
+                                <input type="number" min="1" value="1" aria-label="Quantidade">
+                                <button type="button" data-q="mais" aria-label="Aumentar">+</button>
+                            </div>
+                            <button type="button" class="btn-adicionar"><i class="fa-solid fa-cart-plus"></i> <span class="btn-adicionar-texto">Adicionar</span></button>
+                        </div>
+                    </div>
                 </article>
             </div>
             <div class="btn-docinhos">
@@ -158,6 +374,8 @@
             <h2>© 2026 DOCES FINOS G. TODOS OS DIREITOS RESERVADOS</h2>
     </footer>
 
+    <!-- carrinho de compras: tem que vir antes do script da pagina -->
+    <script src="./carrinho.js"></script>
     <script src="https://unpkg.com/scrollreveal"></script>   <!-- biblioteca interna -->
     <script src="./prod.js"></script>
 </body>
